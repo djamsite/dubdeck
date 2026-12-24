@@ -13,7 +13,7 @@ machine. **Press play on your backups.**
 A copy should be **safe** (checks, retries, resume), **fast** (Windows' own copy engine, several files at once) and **kind to the
 PC** (speed limits, and an eye on processor and memory).
 
-![A copy running in DubDeck](docs/pictures/deck.png)
+![DubDeck copying a folder: the reels turn and the needle follows the speed](docs/pictures/demo.webp)
 
 **On this page:** [Download](#download) | [Tour](#tour) | [What it can do](#what-it-can-do) | [Command line](#command-line) |
 [Why it is safe](#why-it-is-safe) | [For developers](#for-developers)
