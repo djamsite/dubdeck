@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>DubDeck.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" Version="10.0.16" />
+    <PackageReference Include="System.Management" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DubDeck.Tests" />
+  </ItemGroup>
+</Project>

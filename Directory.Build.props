@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>DubDeck</Product>
+    <Company>DubDeck</Company>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- packages.lock.json holds the exact version and fingerprint of every package. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- Lets the package check of GitHub, which runs on Linux, read the Windows projects. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!-- Shared builds must not carry the folder (and user name) of the PC they were built on. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/dubdeck/</PathMap>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+</Project>

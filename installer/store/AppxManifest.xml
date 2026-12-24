@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- @NAME@, @PUBLISHER@, @SHOWN@ and @VERSION@ are filled in by build.ps1. The first three come from Partner Center. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+         xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+         xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap com desktop4 desktop5 rescap">
+  <Identity Name="@NAME@" Publisher="@PUBLISHER@" Version="@VERSION@" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>DubDeck</DisplayName>
+    <PublisherDisplayName>@SHOWN@</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources><Resource Language="en-us" /></Resources>
+  <Applications>
+    <Application Id="DubDeck" Executable="DubDeck.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="DubDeck" Description="Copies files and folders fast, checks them, and continues after a stop."
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="DubDeck menu">
+              <com:Class Id="8d0b7a51-3c1e-4c55-9a0e-517f2b6d4011" Path="DubDeckMenu.dll" ThreadingModel="STA" />
+              <com:Class Id="8d0b7a52-3c1e-4c55-9a0e-517f2b6d4011" Path="DubDeckMenu.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop4:ItemType Type="*">
+              <desktop4:Verb Id="CopyWithDubDeck" Clsid="8d0b7a51-3c1e-4c55-9a0e-517f2b6d4011" />
+            </desktop4:ItemType>
+            <desktop5:ItemType Type="Directory">
+              <desktop5:Verb Id="CopyFolderWithDubDeck" Clsid="8d0b7a51-3c1e-4c55-9a0e-517f2b6d4011" />
+              <desktop5:Verb Id="CopyToFolderWithDubDeck" Clsid="8d0b7a52-3c1e-4c55-9a0e-517f2b6d4011" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type="Directory\Background">
+              <desktop5:Verb Id="CopyToHereWithDubDeck" Clsid="8d0b7a52-3c1e-4c55-9a0e-517f2b6d4011" />
+            </desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

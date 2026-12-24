@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Full package list: the package check of GitHub runs on Linux and stumbles over the shortened one. -->
+    <RestoreEnablePackagePruning>false</RestoreEnablePackagePruning>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- No outside code inside DubDeck through DOTNET_STARTUP_HOOKS. -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>DubDeck.App</RootNamespace>
+    <AssemblyName>DubDeck</AssemblyName>
+    <Product>DubDeck</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\dubdeck.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DubDeck.Core\DubDeck.Core.csproj" />
+    <ProjectReference Include="..\DubDeck.Service\DubDeck.Service.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Ship the web UI next to the exe under ui\ (loaded via an in-process virtual host). -->
+    <Content Include="..\..\ui\public\**\*" Link="ui\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+/* SIL Open Font License, see OFL.txt. Bundled so the app works offline. */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Doto";font-weight:900;font-display:swap;src:url(doto-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Kalam";font-weight:400;font-display:swap;src:url(kalam-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Kalam";font-weight:700;font-display:swap;src:url(kalam-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira";font-weight:500;font-display:swap;src:url(saira-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira";font-weight:600;font-display:swap;src:url(saira-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira";font-weight:700;font-display:swap;src:url(saira-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:500;font-display:swap;src:url(saira-semi-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url(saira-semi-condensed-latin-600-normal.woff2) format("woff2")}

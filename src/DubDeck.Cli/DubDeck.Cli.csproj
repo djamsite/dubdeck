@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>dubdeck-cli</AssemblyName>
+    <RootNamespace>DubDeck.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DubDeck.Core\DubDeck.Core.csproj" />
+  </ItemGroup>
+</Project>

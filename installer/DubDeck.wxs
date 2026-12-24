@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="DubDeck"
+           Manufacturer="DubDeck"
+           Version="1.0.0"
+           UpgradeCode="7e2b9c40-6a1f-4e2a-9b3d-a1b2c3d4e5f6"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <!-- The old version goes inside the same step, so a failed update puts it back. -->
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version of DubDeck is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon" SourceFile="!(bindpath.proj)\src\DubDeck.App\Assets\dubdeck.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="DubDeck" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppShortcutDir" Name="DubDeck" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <!-- All published app files except the exe (harvested from bindpath 'pub'). -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="!(bindpath.pub)\**">
+        <Exclude Files="!(bindpath.pub)\DubDeck.exe" />
+        <Exclude Files="!(bindpath.pub)\createdump.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- The exe, with Start-menu and Desktop shortcuts. -->
+    <Component Id="DubDeckExeComp" Directory="INSTALLFOLDER" Guid="998033e9-0c94-4f3f-9338-22562c0fb161">
+      <File Id="DubDeckExe" Source="!(bindpath.pub)\DubDeck.exe" KeyPath="yes">
+        <Shortcut Id="StartMenuShortcut" Directory="AppShortcutDir" Name="DubDeck"
+                  WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" Advertise="no" />
+        <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="DubDeck"
+                  WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" Advertise="no" />
+      </File>
+    </Component>
+
+    <Component Id="ShortcutCleanup" Directory="AppShortcutDir" Guid="1d89a669-6915-46b8-88b4-6d893040cea0">
+      <RemoveFolder Id="RemoveAppShortcutDir" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\DubDeck" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Right-click in Explorer. Windows 11 shows these under "Show more options". Removed with the program. -->
+    <Component Id="ExplorerMenu" Directory="INSTALLFOLDER" Guid="5c0f3b1e-7d0a-4f6e-9b7a-2f1f4c5d9e10">
+      <RegistryValue Root="HKLM" Key="Software\Classes\*\shell\DubDeck" Type="string" Value="Copy with DubDeck" KeyPath="yes" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\*\shell\DubDeck" Name="Icon" Type="string" Value="[INSTALLFOLDER]DubDeck.exe" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\*\shell\DubDeck" Name="MultiSelectModel" Type="string" Value="Player" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\*\shell\DubDeck\command" Type="string" Value="&quot;[INSTALLFOLDER]DubDeck.exe&quot; --copy &quot;%1&quot;" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\shell\DubDeck" Type="string" Value="Copy with DubDeck" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\shell\DubDeck" Name="Icon" Type="string" Value="[INSTALLFOLDER]DubDeck.exe" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\shell\DubDeck" Name="MultiSelectModel" Type="string" Value="Player" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\shell\DubDeck\command" Type="string" Value="&quot;[INSTALLFOLDER]DubDeck.exe&quot; --copy &quot;%1&quot;" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Drive\shell\DubDeck" Type="string" Value="Copy with DubDeck" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Drive\shell\DubDeck" Name="Icon" Type="string" Value="[INSTALLFOLDER]DubDeck.exe" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Drive\shell\DubDeck\command" Type="string" Value="&quot;[INSTALLFOLDER]DubDeck.exe&quot; --copy &quot;%1&quot;" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\shell\DubDeckTo" Type="string" Value="Copy to here with DubDeck" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\shell\DubDeckTo" Name="Icon" Type="string" Value="[INSTALLFOLDER]DubDeck.exe" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\shell\DubDeckTo\command" Type="string" Value="&quot;[INSTALLFOLDER]DubDeck.exe&quot; --to &quot;%1&quot;" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Drive\shell\DubDeckTo" Type="string" Value="Copy to here with DubDeck" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Drive\shell\DubDeckTo" Name="Icon" Type="string" Value="[INSTALLFOLDER]DubDeck.exe" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Drive\shell\DubDeckTo\command" Type="string" Value="&quot;[INSTALLFOLDER]DubDeck.exe&quot; --to &quot;%1&quot;" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\Background\shell\DubDeckTo" Type="string" Value="Copy to here with DubDeck" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\Background\shell\DubDeckTo" Name="Icon" Type="string" Value="[INSTALLFOLDER]DubDeck.exe" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\Directory\Background\shell\DubDeckTo\command" Type="string" Value="&quot;[INSTALLFOLDER]DubDeck.exe&quot; --to &quot;%V&quot;" />
+    </Component>
+
+    <Feature Id="Main" Title="DubDeck" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="DubDeckExeComp" />
+      <ComponentRef Id="ShortcutCleanup" />
+      <ComponentRef Id="ExplorerMenu" />
+    </Feature>
+  </Package>
+</Wix>
