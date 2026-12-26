@@ -20,7 +20,15 @@ PC** (speed limits, and an eye on processor and memory).
 
 ## Download
 
-Get the installer from **Releases** on this page: `DubDeck-Setup-<version>.msi`, for 64-bit Windows 10 and 11.
+<a href="https://apps.microsoft.com/detail/9PGV7SPRTKT6"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get DubDeck from Microsoft" width="200"></a>
+
+**[Microsoft Store](https://apps.microsoft.com/detail/9PGV7SPRTKT6), the easy way.** It is free and signed by Microsoft.
+
+**Or the installer** from [Releases](https://github.com/djamsite/dubdeck/releases/latest): `DubDeck-Setup-<version>.msi`. Take this
+one if you need to copy owners and audit rules, or files that are open in other programs. The Store version has no administrator
+rights, so it leaves those two out. The two versions do not share jobs and settings.
+
+Both are for 64-bit Windows 10 and 11.
 
 The installer is not signed, so Windows may say *Windows protected your PC*. Press **More info**, then **Run anyway**, but only
 for a file from this page. The release shows its SHA-256; compare it with `Get-FileHash DubDeck-Setup-1.0.msi`.
@@ -209,8 +217,8 @@ Press a title to see that page.
 
 ## From Explorer, and from a USB stick
 
-The installer adds **Copy with DubDeck** and **Copy to here with DubDeck** to the right-click menu (on Windows 11 under
-*Show more options*). Files can also be dragged onto step 1, and a folder onto step 2. For a USB stick: copy the published
+Both versions add **Copy with DubDeck** and **Copy to here with DubDeck** to the right-click menu. On Windows 11 the installer's
+are under *Show more options*. Files can also be dragged onto step 1, and a folder onto step 2. For a USB stick: copy the published
 folder and put an empty `portable.txt` next to `DubDeck.exe`; jobs and settings then stay in its `data` folder.
 
 ## Command line

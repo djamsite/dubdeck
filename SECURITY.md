@@ -27,8 +27,8 @@ they should not have, come first. Please give time for a fix before you write ab
 - A web page or another computer that can control DubDeck without permission
 - Getting more rights on the PC through DubDeck
 
-A Windows warning about the installer is not a security problem: the installer is not signed yet. Download it only from the
-**Releases** page here, and compare its SHA-256 with the one in the release notes.
+A Windows warning about the installer is not a security problem: the installer is not signed yet. Get DubDeck only from the
+[Microsoft Store](https://apps.microsoft.com/detail/9PGV7SPRTKT6) or the **Releases** page here. For the installer, compare its SHA-256 with the one in the release notes.
 
 ## Good to know
 
